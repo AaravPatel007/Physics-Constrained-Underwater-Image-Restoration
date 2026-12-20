@@ -1,0 +1,44 @@
+0 {'raw': 18.27, 'review1': 27.1, 'review1_plus_physics': 26.65, 'physics_only_final_base': 25.45, 'final': 28.74, 'oracle': 32.5, 'oracle_plus_physics': 31.12}
+100 {'raw': 14.85, 'review1': 20.57, 'review1_plus_physics': 21.25, 'physics_only_final_base': 20.05, 'final': 19.68, 'oracle': 25.58, 'oracle_plus_physics': 26.94}
+200 {'raw': 14.58, 'review1': 20.29, 'review1_plus_physics': 21.11, 'physics_only_final_base': 20.08, 'final': 19.9, 'oracle': 25.0, 'oracle_plus_physics': 26.49}
+300 {'raw': 14.63, 'review1': 20.54, 'review1_plus_physics': 21.48, 'physics_only_final_base': 20.39, 'final': 20.16, 'oracle': 25.58, 'oracle_plus_physics': 27.17}
+400 {'raw': 14.56, 'review1': 20.22, 'review1_plus_physics': 21.16, 'physics_only_final_base': 20.26, 'final': 20.16, 'oracle': 25.47, 'oracle_plus_physics': 27.02}
+500 {'raw': 14.51, 'review1': 20.12, 'review1_plus_physics': 21.1, 'physics_only_final_base': 20.34, 'final': 20.18, 'oracle': 25.34, 'oracle_plus_physics': 26.99}
+600 {'raw': 14.5, 'review1': 20.08, 'review1_plus_physics': 21.09, 'physics_only_final_base': 20.39, 'final': 20.28, 'oracle': 25.26, 'oracle_plus_physics': 26.94}
+{
+ "raw": {
+  "psnr": 14.454298579401154,
+  "ssim": 0.6163886641508213,
+  "de2000": 24.326592732642403
+ },
+ "review1": {
+  "psnr": 19.989722874499233,
+  "ssim": 0.6356557355538603,
+  "de2000": 14.036788589363798
+ },
+ "review1_plus_physics": {
+  "psnr": 21.003153095057897,
+  "ssim": 0.6798008077233939,
+  "de2000": 12.884823001488268
+ },
+ "physics_only_final_base": {
+  "psnr": 20.320444147904038,
+  "ssim": 0.7029762499216682,
+  "de2000": 13.760205157306217
+ },
+ "final": {
+  "psnr": 20.250240087422625,
+  "ssim": 0.7167026506970418,
+  "de2000": 13.542960795422943
+ },
+ "oracle": {
+  "psnr": 25.1103509594125,
+  "ssim": 0.6843627865343648,
+  "de2000": 9.280931467492282
+ },
+ "oracle_plus_physics": {
+  "psnr": 26.801417688793446,
+  "ssim": 0.7460624213338992,
+  "de2000": 6.756005491320876
+ }
+}

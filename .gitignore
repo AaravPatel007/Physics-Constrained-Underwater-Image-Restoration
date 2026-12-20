@@ -1,15 +1,33 @@
 # Datasets (re-download with src/download_data.py + prep scripts)
 data/
 
-# Friend's repo (separate git repo, github.com/na23b068-svg/De-water)
+# External reference repo (De-water), not part of this project
 external/
 
 # Large outputs: model checkpoints and saved image arrays (some >100 MB, over GitHub's limit)
 *.pt
 *.npz
 
+# Slides and review notes (kept locally)
+*.pptx
+src/build_*_slides.py
+docs/older_versions/
+docs/review2_plan.md
+
+# Local job queues and machine-specific helpers
+results/*.sh
+src/*_queue.sh
+src/thermal_guard.py
+results/logs/thermal_guard.log
+results/logs/dl_*.log
+results/logs/finalized
+results/logs/*_done*
+results/logs/queue_done
+results/_smoke/
+
 # Python / editor
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
 .vscode/
+.claude/

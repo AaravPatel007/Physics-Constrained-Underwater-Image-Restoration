@@ -1,6 +1,6 @@
-# Model names (read this first when resuming)
+# Model names
 
-Last updated 2 Nov 2026 (end of Day 2). Folder = `results/<name>/best.pt`.
+Each model lives in `results/<name>/` (checkpoints are not in the repo).
 
 | Name | What it is | Status |
 |---|---|---|
@@ -49,7 +49,7 @@ the fins photo, so train on more extreme water. Three separate experiments:
   colour charts slightly worse.
 None fixed the tint. Reading: the problem is not the range of fake water. In the fins photo the red is
 essentially gone, and a model that only estimates water effects cannot bring back what the camera never
-recorded. Day 2 is still useful for the talk: three explanations tested and ruled out.
+recorded. Three explanations tested and ruled out.
 
 **Day 3 (done 3 Nov):** a small learned "touch-up" network on top of the restored image (v1 + Day 1b), trained on
 680 of the 800 UIEB train photo/reference pairs (`src/day3_touchup.py`, folders in `results/review2_day3_touchup/`):
@@ -63,4 +63,4 @@ recorded. Day 2 is still useful for the talk: three explanations tested and rule
 | `day3e_touchup_global_plus_local_plus_lsui` | day3b + LSUI mixed in | Side result: worse on UIEB and charts |
 | `day3f_touchup_global_lsui_then_uieb` | day3d, then fine-tuned on UIEB only | Side result: level with day3a on UIEB, slightly better on 2 charts + fins; not chosen (pre-set rule) |
 
-Results in `docs/review2_plan.md`, section "Day 3 results".
+Final numbers: [final_results/](../final_results/).

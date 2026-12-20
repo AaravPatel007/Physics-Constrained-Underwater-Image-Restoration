@@ -1,6 +1,6 @@
 # Research notes: NN that estimates the water coefficients (β_D, β_B)
 
-Context: the professor asked us to change the project from "does enhancement help YOLO detection" to
+Context: the project brief changed from "does enhancement help YOLO detection" to
 "a neural network that finds the two coefficients that remove the effect of water: the
 **attenuation (extinction) coefficient β_D** and the **backscatter coefficient β_B**". Output can be
 the coefficients, the restored image, or both.
@@ -31,7 +31,7 @@ interpretable and physically constrained.
 
 Key points from Akkaynak's papers that matter for us:
 - **β_D ≠ β_B** (CVPR 2018). The older "atmospheric/haze" model used one coefficient for both and
-  that is the source of large errors. That is why the professor says "the 2 coefficients".
+  that is the source of large errors. That is why the brief asks for "the 2 coefficients".
 - **β_D varies with range z** (and with reflectance and sensor). Sea-thru models it as
   β_D(z) = a·e^{bz} + c·e^{dz}. Our v1/v2 prototype uses one β_D per channel per image; a
   range-dependent β_D is a planned extension (Section 6).
@@ -111,7 +111,7 @@ We emulate that as "DAv2 + 1 range reading" (median rescale).
 Caveats to state in the talk: UIEB references are subjective "best looking" outputs, not ground truth;
 UCIQE/UIQM are known to reward over-saturation, so report them but never optimise for them.
 
-## 5. Friend's repo (github.com/na23b068-svg/De-water) assessment
+## 5. De-water repo assessment
 
 Public; cloned to `external/De-water` (read-only reference; we did not modify it).
 
@@ -127,7 +127,7 @@ Jerlov profiles.
 - NAFNet code: candidate for an optional refinement stage after the physics inversion.
 
 **Why we did not just use it as-is:**
-- It is image→image. **It never outputs β_D / β_B**, which is what the professor asked for.
+- It is image→image. **It never outputs β_D / β_B**, which is what the brief asks for.
 - Only **3 fixed water profiles**, so "predicting the coefficients" on that data reduces to a 3-way
   classification. We sample a continuous range of water instead.
 - Its own README reports that on 30 real photos BridgeNet does **not** beat Sea-thru (UCIQE 0.41 vs 0.49).
@@ -147,7 +147,7 @@ Jerlov profiles.
    identify the dive site / water type, and stay stable across frames of the same dive.
 3. **Real-time** (done): 3.2 ms per image on a laptop RTX 3050 vs 0.38 s (same size) for the classical
    pipeline. Matters for AUVs.
-4. **Self-supervised fine-tuning on real images** (done 28 Oct, `docs/project_overview.md` §10): Sea-thru-style
+4. **Self-supervised fine-tuning on real images** (done 28 Oct): Sea-thru-style
    losses (dark-pixel backscatter, colour constant with range, gray-world) on 552 real Sea-thru frames plus a
    synthetic anchor batch. Works on Sea-thru (chart error with the model's own E 16–17° → ~10°). A same-dive
    consistency loss collapses all dives to one water. On UIEB it hurts, because DAv2 depth has the wrong scale.
@@ -156,7 +156,7 @@ Jerlov profiles.
    (e.g. flat scenes with no depth variation).
 7. **Hybrid: physics first, then a learned refiner.** Our black-box UNet beats BetaNet on synthetic data
    but hallucinates indoor colours on real water. Feeding BetaNet's physics output to a small residual
-   network (the friend's 7-channel BridgeNet/NAFNet is exactly this design) should keep the
+   network (De-water's 7-channel BridgeNet/NAFNet is exactly this design) should keep the
    coefficients and the interpretability while closing the image-quality gap.
 8. Stretch: the original proposal's YOLO detection as a downstream test of the restored images.
 
