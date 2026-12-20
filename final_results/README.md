@@ -37,6 +37,15 @@ On 654 synthetic test images (simulated water, true answer known) PSNR goes from
 The reference column is the UIEB reference image. The bottom row is a real dive with a colour chart, where
 there is no reference image.
 
+## More examples
+
+![](more_examples_1.png)
+
+![](more_examples_2.png)
+
+UIEB test photos 0–11 in order, not hand-picked (val #N is the photo number). The tag on each result is its
+colour difference from the reference (ΔE, lower is better).
+
 ## Real dives
 
 ![](real_dives.png)
