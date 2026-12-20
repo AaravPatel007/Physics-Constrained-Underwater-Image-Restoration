@@ -8,15 +8,17 @@ network (one colour matrix and tone curve per photo, 0.1 M parameters) trained o
 
 ## Scores
 
-![](scores.png)
+- **First model:** BetaNet trained for 40 epochs, physics only
+- **Improved model:** trained for 60 epochs on more data, with the safer restoration step
+- **Final model:** the improved model plus the colour touch-up network
 
-"Review 2" in the figures is the first version (40 epochs).
+![](scores.png)
 
 | | PSNR ↑ | ΔE ↓ | Grey chart ↓ |
 |---|---|---|---|
-| First version (40 epochs) | 18.0 | 13.9 | 11.4° |
-| 60 epochs + physics fixes | 19.1 | 12.2 | 10.5° |
-| **+ touch-up (final)** | **21.7** | **9.7** | **4.9°** |
+| First model | 18.0 | 13.9 | 11.4° |
+| Improved model | 19.1 | 12.2 | 10.5° |
+| **Final model** | **21.7** | **9.7** | **4.9°** |
 | Touch-up only, no physics (control) | 22.6 | 10.2 | 10.3° |
 
 PSNR and ΔE (CIEDE2000) are on the 90 UIEB test photos against their reference images. Grey chart is how far
@@ -32,8 +34,8 @@ On 654 synthetic test images (simulated water, true answer known) PSNR goes from
 
 ![](before_after.png)
 
-Columns: raw, first version, 60 epochs + physics fixes, final, UIEB reference. The bottom row is a real
-dive with a colour chart, where there is no reference image.
+The reference column is the UIEB reference image. The bottom row is a real dive with a colour chart, where
+there is no reference image.
 
 ## Real dives
 
@@ -43,7 +45,7 @@ Sea-thru dives, never used to train the touch-up, with classical Sea-thru for co
 
 ## The fins photo
 
-The first version turned this photo cyan with red specks. There is almost no red light in it, and the model
+The first model turned this photo cyan with red specks. There is almost no red light in it, and the model
 removed about 16× more red haze than the photo contained, so red was erased. White balance then amplified
 the leftover noise into red specks.
 

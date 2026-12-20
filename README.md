@@ -7,7 +7,10 @@ and a range map and predicts the water's properties (attenuation, backscatter, v
 colour, per R, G, B). The photo is restored by inverting the physical image-formation model, and a small
 touch-up network then corrects the colour that physics cannot recover.
 
-![](final_results/before_after.png)
+![](final_results/raw_vs_final.png)
+
+ΔE is the colour difference from the reference photo (lower is better). The bottom photo is from a real dive with a
+colour chart; there is no reference, so the score is how far the grey patches are from neutral.
 
 **Results: [final_results/](final_results/)**
 
