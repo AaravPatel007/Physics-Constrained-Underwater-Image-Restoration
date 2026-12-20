@@ -68,5 +68,4 @@ output comes from the touch-up, so it is a learned guess, not recorded light.
 ## More
 
 - [25 test photos](../figures/8_review2_day3_touchup/gallery/) (the first 25, not hand-picked) and [all real dives](../figures/8_review2_day3_touchup/)
-- [docs/MODELS.md](../docs/MODELS.md): every model we trained, including the ones that did not help
 - [figures/](../figures/README.md): earlier versions

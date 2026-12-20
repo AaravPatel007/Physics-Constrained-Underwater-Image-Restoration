@@ -22,7 +22,6 @@ colour chart; there is no reference, so the score is how far the grey patches ar
 | [src/](src/) | model, physics, training, evaluation and figure scripts |
 | [results/](results/) | training logs and evaluation metrics (JSON) for every run |
 | [figures/](figures/) | all figures, including earlier versions, numbered in the order they were made ([index](figures/README.md)) |
-| [docs/](docs/) | every trained model and what changed ([MODELS.md](docs/MODELS.md)), literature notes ([research_notes.md](docs/research_notes.md)) |
 
 ## Data
 

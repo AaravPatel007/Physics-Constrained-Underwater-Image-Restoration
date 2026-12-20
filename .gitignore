@@ -11,8 +11,7 @@ external/
 # Slides and review notes (kept locally)
 *.pptx
 src/build_*_slides.py
-docs/older_versions/
-docs/review2_plan.md
+docs/
 
 # Local job queues and machine-specific helpers
 results/*.sh

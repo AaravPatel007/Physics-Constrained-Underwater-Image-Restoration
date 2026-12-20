@@ -21,6 +21,6 @@
 | `6_review2_day2/5_more_epochs_true_depth/` | same three | `day2f_added_more_epochs_true_depth`: v1 continued with early stopping (best at epoch 6) on stored waters, true depth | `fig_day2.py` |
 | `6_review2_day2/6_dav2_depth_input/` | same three | `day2e_added_dav2_depth`: the same, but the network is given DAv2's depth guess from the fake underwater image | `fig_day2.py` |
 
-`<model>` = `original` (= `baseline_v0_40ep`, old name `beta_rgbd`) or `longer_run` (= `baseline_v1_60ep_bigdata`, old name `beta_rgbd_big`, the model in use). See `docs/MODELS.md`.
+`<model>` = `original` (= `baseline_v0_40ep`, old name `beta_rgbd`) or `longer_run` (= `baseline_v1_60ep_bigdata`, old name `beta_rgbd_big`, the model in use).
 In the Day 2 figures "current baseline" = `baseline_v1_60ep_bigdata`.
 Filenames and fig numbers are unchanged; only the folders are new. Docs that cite "fig N" still apply.
